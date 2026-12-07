@@ -18,9 +18,12 @@ int dc_storage_commit(const char *temporary, const char *destination)
     /* POSIX filesystems can replace the destination in one operation. */
     if (rename(temporary, destination) == 0) return 0;
     if (!had_previous) return -1;
-    /* FAT may require moving the previous file first. Never overwrite an
-       existing recovery copy: it may be the only intact save after a crash. */
-    if (stat(backup, &info) == 0 || rename(destination, backup) != 0) return -1;
+    /* FAT may require moving the previous file first. A recovery copy left by
+       an interrupted commit is older than the intact destination, so drop it
+       rather than blocking every later save of this file. */
+    if (stat(backup, &info) == 0 &&
+        (!S_ISREG(info.st_mode) || remove(backup) != 0)) return -1;
+    if (rename(destination, backup) != 0) return -1;
     if (rename(temporary, destination) != 0) {
         (void)rename(backup, destination);
         return -1;

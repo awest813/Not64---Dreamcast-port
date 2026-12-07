@@ -560,10 +560,9 @@ help:
 	  '  RASTER_SHADE_SCALE=1 corrects packed-texel expansion in separable shade equations (requires both TEXEL_SCALE/SHADE).' \
 	  '  RASTER_TRI_ORIGIN=1 corrects triangle attribute sampling without moving geometry (requires TEXEL_SCALE).' \
 	  '  RASTER_FILTER_GRID=1 refines small filtered shade textures (requires TRI_ORIGIN/SHADE_SCALE).' \
-	  '  RASTER_FILTER_GRID=1 refines small filtered shade textures (requires TRI_ORIGIN/SHADE_SCALE).' \
 	  '  RASTER_CACHE_INDEX=1 adds collision-checked indexed texture lookup (requires RASTER_BATCH_CACHE=1).' \
 	  '  INTERP_BLOCK=1 opts into experimental SH4 integer blocks; INTERP_BLOCK_KB=512|1024|2048 bounds RAM.' \
-  '  INTERP_BLOCK_STORES=1 guards continuation; INTERP_BLOCK_REUSE/FRONTIER/RAM_PROOF/EPOCH are opt-in.' \
+	  '  INTERP_BLOCK_STORES=1 guards continuation; INTERP_BLOCK_REUSE/FRONTIER/RAM_PROOF/EPOCH are opt-in.' \
 	  '  INTERP_LOCAL=1, INTERP_THREAD=1 and INTERP_PC_LAZY=1 are separate optional CPU experiments.' \
 	  '  INTERP_COUNT_INLINE=1 preserves Count boundaries with a pure-core inline update.' \
 	  '  INTERP_DELAY_ALU=1 tests direct delay-slot dispatch (requires DIRECT, MEMORY and ALU).' \

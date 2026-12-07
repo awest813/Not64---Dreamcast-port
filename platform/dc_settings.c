@@ -414,14 +414,14 @@ int dc_controls_step(const BUTTONS *keys) {
         if (ctl_cursor<4 && (pressed&(DC_UI_A|DC_UI_START))) {
             ctl_port=ctl_cursor; ctl_cursor=ctl_top=0; dc_ui_input_init(&ctl_input,1);
         }
-    } else if (pressed&(DC_UI_A|DC_UI_LEFT|DC_UI_RIGHT)) {
+    } else if ((pressed&DC_UI_A) || ((pressed&(DC_UI_LEFT|DC_UI_RIGHT)) && ctl_cursor<BIND_COUNT+2)) {
         int dir=pressed&DC_UI_LEFT?-1:1;
         if (ctl_cursor<BIND_COUNT) cycle_binding(ctl_port,ctl_cursor,dir);
         else if (ctl_cursor==BIND_COUNT) mappings[ctl_port].inverted^=2;
         else if (ctl_cursor==BIND_COUNT+1) mappings[ctl_port].inverted^=1;
-        else if (pressed&DC_UI_A) mappings[ctl_port]=controller_DC.config_default;
+        else mappings[ctl_port]=controller_DC.config_default;
         dc_controls_apply();
-        snprintf(settings_status,sizeof(settings_status),"Unsaved changes. B saves and returns.");
+        snprintf(settings_status,sizeof(settings_status),"Unsaved changes. B twice saves and returns.");
     }
     return 1;
 }

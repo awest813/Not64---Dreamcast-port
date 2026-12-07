@@ -847,6 +847,8 @@ void savestates_save(void)
 	if (dc_storage_commit(temporary,path)) {
 		remove(temporary);
 		snprintf(last_err, sizeof(last_err), "replace failed; previous save kept");
+		dc_log(DC_LOG_ERROR, "savestate: replace slot %u failed (%s)",
+		       slot, path);
 		return;
 	}
 	last_ok = 1;
@@ -1066,7 +1068,7 @@ int savestates_selftest(void)
 			fclose(bogus);
 		}
 		if (!savestates_exists(SAVESTATE) || savestates_exists(LOADSTATE)) {
-			printf("savestate FAIL: garbage file counted as a dump\n");
+			printf("savestate FAIL: garbage file not reported as present but unloadable\n");
 			fails++;
 		}
 		savestates_load();

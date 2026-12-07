@@ -137,6 +137,10 @@ static void file_tests(void){
     CHECK(dc_storage_commit("ui-fixtures/missing-temp","ui-fixtures/original")<0);
     f=fopen("ui-fixtures/original","rb");CHECK(f!=NULL);if(f){char data[9]={0};fread(data,1,8,f);fclose(f);CHECK(!strcmp(data,"previous"));}
     f=fopen("ui-fixtures/new","wb");fputs("next",f);fclose(f);CHECK(!dc_storage_commit("ui-fixtures/new","ui-fixtures/original"));
+    f=fopen("ui-fixtures/original.bak","wb");fputs("stale",f);fclose(f);
+    f=fopen("ui-fixtures/new","wb");fputs("newest",f);fclose(f);CHECK(!dc_storage_commit("ui-fixtures/new","ui-fixtures/original"));
+    f=fopen("ui-fixtures/original","rb");CHECK(f!=NULL);if(f){char data[7]={0};fread(data,1,6,f);fclose(f);CHECK(!strcmp(data,"newest"));}
+    f=fopen("ui-fixtures/original.bak","rb");CHECK(f==NULL);if(f)fclose(f);
 }
 static void settings_error_tests(void){
     CHECK(dc_settings_load("settings-unreadable/missing.cfg")<0);

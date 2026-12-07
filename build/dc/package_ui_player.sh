@@ -1,6 +1,7 @@
 set -e
 source /opt/toolchains/dc/kos/environ.sh >/dev/null 2>&1
-cd /f/GitHub/Not64---Dreamcast-port
+cd "$(dirname "$0")/../.."
+[ -f build/dc/stadium2/game.z64 ] || { echo "Missing build/dc/stadium2/game.z64 (supply your own ROM dump)" >&2; exit 1; }
 work=build/dc/ui-package
 disc=build/dc/ui-disc
 mkdir -p "$work" "$disc/roms/Diagnostics" "$disc/roms/Empty folder"

@@ -1739,7 +1739,7 @@ int main(int argc, char **argv)
 #endif
     return fail;
 usage:
-    fprintf(stderr, "Usage: %s [--menu] [rom.z64 [positive-step-budget]] [--frames positive-count] [--frameskip 0..5|balanced|steady] [--capture output.ppm] [--start-at VI] [--input-replay file]\n", argv[0]);
+    fprintf(stderr, "Usage: %s [--menu] [rom.z64 [positive-step-budget]] [--frames positive-count] [--frameskip 0..7|balanced|steady] [--capture output.ppm] [--start-at VI] [--input-replay file]\n", argv[0]);
 #ifdef DC_HOST_STUB
     fprintf(stderr, "Host checkpoints: --load-slot 1..9 --save-slot 1..9; repeat --start-at for separate presses (up to 16).\n");
 #endif

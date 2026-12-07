@@ -3,7 +3,7 @@
  *
  * Lists the ROM directory, lets the pad pick one, and hands the choice back.
  * That is the whole scope: ROM pick plus Flycast-style Settings (Y) and
- * Controls (X) screens. No in-game overlay, no GX renderer. Settings live in
+ * Controls (X) screens; the in-game overlay lives in dc_overlay.c. No GX renderer. Settings live in
  * mupen64plus.cfg-style `saves/settings.cfg`. skipMenu stays file-only.
  *
  * The menu is optional and never load-bearing. skipMenu plus the argv path
@@ -77,7 +77,7 @@ typedef struct {
  * would spin. Give up after this many iterations and report instead. */
 #define DC_MENU_HOST_FRAME_CAP 3600
 
-/* Reads dir, keeps .z64/.n64/.v64, sorts by name. Returns the entry count,
+/* Reads dir, keeps folders and .z64/.n64/.v64 files, sorts by name. Returns the entry count,
  * 0 for an empty directory, or a negative fileBrowser error. */
 int  dc_menu_list_load(dc_menu_list *list, fileBrowser_file *dir);
 void dc_menu_list_free(dc_menu_list *list);

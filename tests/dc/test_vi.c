@@ -3,6 +3,9 @@
 #include <stdio.h>
 #include <string.h>
 
+/* dc_video.c reads the aspect setting owned by dc_config.c; 0 is 4:3. */
+char screenMode;
+
 #define CHECK(c) do { if (!(c)) { fprintf(stderr, "VI FAIL line %d: %s\n", __LINE__, #c); return 1; } } while (0)
 static uint8_t memory[256];
 static dc_vi_frame frame;

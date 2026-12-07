@@ -1343,7 +1343,7 @@ static void MTC0()
       case 13:   // Cause
 	if (rrt!=0)
 	  {
-	     printf("ï¿½criture dans Cause\n");
+	     printf("�criture dans Cause\n");
 	     stop = 1;
 #ifdef DEBUGON
        _break();
